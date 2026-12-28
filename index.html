@@ -1,5 +1,1070 @@
-<script>
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Biruntha's Journal - A personal space for thoughts, stories, learning and little discoveries.">
+<title>Biruntha's Journal | My Little World</title>
+
+<style>
+:root {
+  --navy: #263B63;
+  --navy-light: #40577F;
+  --peach: #F5D6D2;
+  --peach-dark: #DDAEAA;
+  --cream: #FBF8F5;
+  --white: #FFFFFF;
+  --text: #34415B;
+  --muted: #78839A;
+  --glass: rgba(255,255,255,0.76);
+  --border: rgba(38,59,99,0.12);
+  --shadow: 0 10px 35px rgba(38,59,99,0.09);
+}
+
+body.dark {
+  --cream: #111B2D;
+  --white: #1B2940;
+  --text: #EDF1FA;
+  --muted: #ADB9CE;
+  --glass: rgba(27,41,64,0.86);
+  --border: rgba(220,230,255,0.12);
+  --shadow: 0 10px 35px rgba(0,0,0,0.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(245,214,210,0.5), transparent 30%),
+    radial-gradient(circle at 90% 40%, rgba(170,192,225,0.25), transparent 30%),
+    var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+  transition: background 0.3s, color 0.3s;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+#readingBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  background: var(--peach-dark);
+  z-index: 2000;
+}
+
+header {
+  position: sticky;
+  top: 4px;
+  z-index: 1000;
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+  max-width: 1150px;
+  margin: auto;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+body.dark .logo {
+  color: var(--peach);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #C98C91;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-btn {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  color: var(--text);
+}
+
+.menu-btn {
+  display: none;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 75px 24px;
+}
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 760px;
+  padding: 45px;
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  color: #C58C91;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 68px);
+  color: var(--navy);
+  line-height: 1.15;
+  margin: 15px 0;
+}
+
+body.dark .hero h1 {
+  color: var(--peach);
+}
+
+.hero h2 {
+  color: var(--navy-light);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+body.dark .hero h2 {
+  color: var(--peach);
+}
+
+.hero p {
+  max-width: 580px;
+  margin: 18px auto;
+  color: var(--muted);
+}
+
+.primary-btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  background: #40577F;
+  transform: translateY(-3px);
+}
+
+section {
+  scroll-margin-top: 85px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-heading h2 {
+  color: var(--navy);
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+body.dark .section-heading h2 {
+  color: var(--peach);
+}
+
+.section-heading p {
+  color: var(--muted);
+}
+
+.card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(15px);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 25px;
+  align-items: stretch;
+}
+
+.about-card h3 {
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+body.dark .about-card h3 {
+  color: var(--peach);
+}
+
+.about-card p {
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+.quote-card {
+  background: linear-gradient(140deg, #F5D6D2, #E6EAF5);
+  color: #263B63;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.quote-card .quote {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 15px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.interest-card {
+  text-align: center;
+}
+
+.interest-card .emoji {
+  font-size: 35px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.interest-card h3 {
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+
+body.dark .interest-card h3 {
+  color: var(--peach);
+}
+
+.interest-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.timeline {
+  max-width: 750px;
+  margin: auto;
+  border-left: 3px solid var(--peach-dark);
+  padding-left: 28px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -37px;
+  top: 7px;
+  width: 14px;
+  height: 14px;
+  background: var(--navy);
+  border: 3px solid var(--peach);
+  border-radius: 50%;
+}
+
+.timeline-item h3 {
+  color: var(--navy);
+}
+
+body.dark .timeline-item h3 {
+  color: var(--peach);
+}
+
+.timeline-item p {
+  color: var(--muted);
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.explore-item {
+  text-align: center;
+  padding: 22px 12px;
+}
+
+.explore-item span {
+  font-size: 28px;
+}
+
+.explore-item h3 {
+  font-size: 15px;
+  margin-top: 8px;
+  color: var(--navy);
+}
+
+body.dark .explore-item h3 {
+  color: var(--peach);
+}
+
+.explore-item p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.blog-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.blog-controls input {
+  padding: 12px 18px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: var(--text);
+  border-radius: 25px;
+  outline: none;
+  min-width: 220px;
+}
+
+.filter-btn {
+  border: 1px solid var(--border);
+  padding: 9px 17px;
+  background: var(--glass);
+  color: var(--text);
+  border-radius: 22px;
+}
+
+.filter-btn.active {
+  background: var(--navy);
+  color: white;
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.blog-card .blog-icon {
+  font-size: 32px;
+}
+
+.blog-card .category {
+  color: #C58C91;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.blog-card h3 {
+  color: var(--navy);
+}
+
+body.dark .blog-card h3 {
+  color: var(--peach);
+}
+
+.blog-card p {
+  color: var(--muted);
+  font-size: 14px;
+  flex: 1;
+}
+
+.read-btn {
+  border: none;
+  background: transparent;
+  color: #C58C91;
+  text-align: left;
+  font-weight: 700;
+  padding-top: 8px;
+}
+
+.memory-card {
+  text-align: center;
+}
+
+.memory-card .emoji {
+  font-size: 40px;
+}
+
+.memory-card h3 {
+  color: var(--navy);
+  margin: 10px 0;
+}
+
+body.dark .memory-card h3 {
+  color: var(--peach);
+}
+
+.memory-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.thought {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+  background: linear-gradient(135deg, #F5D6D2, #E8EDF7);
+  color: #263B63;
+  padding: 40px;
+  border-radius: 25px;
+}
+
+.thought h3 {
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.thought p {
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 20px;
+  background: var(--navy);
+  color: white;
+}
+
+footer p {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.social-links a {
+  color: var(--peach);
+}
+
+#backTop {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 20px;
+  display: none;
+  z-index: 900;
+  box-shadow: var(--shadow);
+}
+
+#backTop.show {
+  display: block;
+}
+
+/* Article reading window */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(10,20,40,0.7);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal.show {
+  display: block;
+}
+
+.modal-content {
+  max-width: 750px;
+  margin: 40px auto;
+  padding: 35px;
+  border-radius: 22px;
+  background: var(--cream);
+  color: var(--text);
+  position: relative;
+}
+
+.modal-content h2 {
+  color: var(--navy);
+  margin: 15px 0;
+}
+
+body.dark .modal-content h2 {
+  color: var(--peach);
+}
+
+.modal-content p {
+  margin: 15px 0;
+}
+
+.close-modal {
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  border: none;
+  background: none;
+  color: var(--text);
+  font-size: 28px;
+}
+
+.article-meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.article-progress {
+  height: 5px;
+  background: var(--border);
+  border-radius: 10px;
+  margin: 15px 0;
+  overflow: hidden;
+}
+
+.article-progress div {
+  height: 100%;
+  width: 0%;
+  background: var(--peach-dark);
+}
+
+/* Scroll reveal: content remains visible even if JavaScript fails */
+.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:800px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    flex-direction: column;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .explore-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:520px) {
+  .container {
+    padding: 55px 17px;
+  }
+
+  .hero-content {
+    padding: 28px 18px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2 {
+    font-size: 27px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .modal-content {
+    padding: 25px 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="readingBar"></div>
+
+<header>
+  <nav class="navbar">
+    <a href="#home" class="logo">Biruntha's Journal ✿</a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#interests">Interests</a>
+      <a href="#journey">My Journey</a>
+      <a href="#blog">Stories</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">☾</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="hero container" id="home">
+  <div class="hero-content reveal">
+    <div class="eyebrow">Welcome to my little world</div>
+    <h1>Biruntha's Journal</h1>
+    <h2>Little moments. Big dreams. My own story.</h2>
+    <p>
+      A little space where I share my thoughts, experiences,
+      interests, learning journey and the beautiful little
+      things that make life special.
+    </p>
+    <a href="#about" class="primary-btn">Explore My World ↓</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="container" id="about">
+  <div class="section-heading reveal">
+    <div class="eyebrow">A little introduction</div>
+    <h2>About Me</h2>
+    <p>There is a little story behind every person. Here is mine.</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="card about-card reveal">
+      <h3>Hello, I'm Biruntha! 🌷</h3>
+
+      <p>
+        I am a Computer Science Engineering student who enjoys
+        learning new things, exploring technology and creating
+        something of my own.
+      </p>
+
+      <p>
+        I would describe myself as an ambivert. I enjoy spending
+        time with friends and family, but I also appreciate
+        peaceful moments on my own.
+      </p>
+
+      <p>
+        I love cooking, listening to melody songs and watching
+        series. I enjoy both travelling and staying at home.
+      </p>
+
+      <p>
+        I am interested in Data Analytics and Data Science.
+        I also enjoy creating websites and exploring new ideas.
+      </p>
+
+      <p>
+        I believe that life is about learning, growing,
+        making memories and achieving the things we dream of.
+      </p>
+    </div>
+
+    <div class="card quote-card reveal">
+      <div style="font-size:35px">💗</div>
+      <div class="quote">"I can do it."</div>
+      <p>A little reminder to believe in myself, even on difficult days.</p>
+    </div>
+  </div>
+</section>
+
+<!-- THOUGHT OF THE DAY -->
+<section class="container" id="thought">
+  <div class="section-heading reveal">
+    <div class="eyebrow">A little inspiration</div>
+    <h2>Thought of the Day</h2>
+  </div>
+
+  <div class="thought reveal">
+    <h3>Today's little reminder ✨</h3>
+    <p id="dailyThought"></p>
+  </div>
+</section>
+
+<!-- INTERESTS -->
+<section class="container" id="interests">
+  <div class="section-heading reveal">
+    <div class="eyebrow">Things I love</div>
+    <h2>My Interests & Hobbies</h2>
+    <p>Little things that make my everyday life special.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card interest-card reveal">
+      <span class="emoji">🍳</span>
+      <h3>Cooking</h3>
+      <p>Enjoying the process of preparing delicious food.</p>
+    </div>
+
+    <div class="card interest-card reveal">
+      <span class="emoji">🎵</span>
+      <h3>Music</h3>
+      <p>Melody songs are one of my favourite ways to relax.</p>
+    </div>
+
+    <div class="card interest-card reveal">
+      <span class="emoji">🎬</span>
+      <h3>Watching Series</h3>
+      <p>Enjoying stories and different characters.</p>
+    </div>
+
+    <div class="card interest-card reveal">
+      <span class="emoji">❤️</span>
+      <h3>Family Time</h3>
+      <p>Spending quality time with the people I love.</p>
+    </div>
+
+    <div class="card interest-card reveal">
+      <span class="emoji">✈️</span>
+      <h3>Travelling</h3>
+      <p>Exploring places and discovering new experiences.</p>
+    </div>
+
+    <div class="card interest-card reveal">
+      <span class="emoji">💻</span>
+      <h3>Creating Websites</h3>
+      <p>Turning ideas into something creative and useful.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAVOURITES -->
+<section class="container" id="favourites">
+  <div class="section-heading reveal">
+    <div class="eyebrow">A few favourite things</div>
+    <h2>My Little Favourites</h2>
+  </div>
+
+  <div class="grid">
+    <div class="card interest-card reveal">
+      <span class="emoji">🎨</span>
+      <h3>Favourite Colours</h3>
+      <p>Peach and Navy Blue</p>
+    </div>
+
+    <div class="card interest-card reveal">
+      <span class="emoji">🍚</span>
+      <h3>Favourite Food</h3>
+      <p>Curd Rice</p>
+    </div>
+
+    <div class="card interest-card reveal">
+      <span class="emoji">🎧</span>
+      <h3>Favourite Music</h3>
+      <p>Melody Songs</p>
+    </div>
+  </div>
+</section>
+
+<!-- GROWTH TIMELINE -->
+<section class="container" id="journey">
+  <div class="section-heading reveal">
+    <div class="eyebrow">Every step matters</div>
+    <h2>My Growth Timeline</h2>
+    <p>A collection of learning milestones and new beginnings.</p>
+  </div>
+
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <h3>2024 – Beginning My Engineering Journey</h3>
+      <p>Started my B.E. Computer Science and Engineering journey.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>2025 – Learning Through Projects</h3>
+      <p>Explored programming, databases and project development.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>June 2026 – Internship Experience</h3>
+      <p>Gained practical exposure to full-stack development during my internship.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>December 2026 – Exploring Data Analytics</h3>
+      <p>Started focusing on data skills, Python and new learning goals.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>My Next Chapter – Still Growing</h3>
+      <p>Exploring Data Science, improving my skills and working towards my dreams.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENTLY EXPLORING -->
+<section class="container" id="exploring">
+  <div class="section-heading reveal">
+    <div class="eyebrow">Learning never stops</div>
+    <h2>Currently Exploring</h2>
+    <p>Things I am learning and want to understand better.</p>
+  </div>
+
+  <div class="explore-grid">
+    <div class="card explore-item reveal">
+      <span>🐍</span>
+      <h3>Python</h3>
+      <p>Learning programming basics.</p>
+    </div>
+
+    <div class="card explore-item reveal">
+      <span>🗄️</span>
+      <h3>SQL</h3>
+      <p>Understanding databases and queries.</p>
+    </div>
+
+    <div class="card explore-item reveal">
+      <span>📊</span>
+      <h3>Data Analytics</h3>
+      <p>Exploring data and insights.</p>
+    </div>
+
+    <div class="card explore-item reveal">
+      <span>📈</span>
+      <h3>Data Science</h3>
+      <p>A field I want to explore further.</p>
+    </div>
+
+    <div class="card explore-item reveal">
+      <span>📉</span>
+      <h3>Power BI</h3>
+      <p>Exploring the basics of data visualisation.</p>
+    </div>
+
+    <div class="card explore-item reveal">
+      <span>🌐</span>
+      <h3>Web Development</h3>
+      <p>Creating websites and learning by doing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG STORIES -->
+<section class="container" id="blog">
+  <div class="section-heading reveal">
+    <div class="eyebrow">My thoughts and experiences</div>
+    <h2>Stories From My Journal</h2>
+    <p>Small stories, personal experiences and lessons I want to remember.</p>
+  </div>
+
+  <div class="blog-controls">
+    <input type="search" id="searchInput" placeholder="Search my stories...">
+    <button class="filter-btn active" data-category="all">All</button>
+    <button class="filter-btn" data-category="personal">Personal</button>
+    <button class="filter-btn" data-category="learning">Learning</button>
+    <button class="filter-btn" data-category="lifestyle">Lifestyle</button>
+  </div>
+
+  <div class="grid" id="blogGrid"></div>
+</section>
+
+<!-- MEMORIES -->
+<section class="container" id="memories">
+  <div class="section-heading reveal">
+    <div class="eyebrow">Little things to remember</div>
+    <h2>Moments & Memories</h2>
+    <p>A scrapbook for the moments that make life meaningful.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card memory-card reveal">
+      <div class="emoji">👨‍👩‍👧</div>
+      <h3>Family Moments</h3>
+      <p>Little memories and happy moments with my family.</p>
+    </div>
+
+    <div class="card memory-card reveal">
+      <div class="emoji">👭</div>
+      <h3>Friends & College</h3>
+      <p>Everyday experiences and memories with friends.</p>
+    </div>
+
+    <div class="card memory-card reveal">
+      <div class="emoji">🌍</div>
+      <h3>Travel Diaries</h3>
+      <p>Places I visit and experiences I want to remember.</p>
+    </div>
+
+    <div class="card memory-card reveal">
+      <div class="emoji">🌱</div>
+      <h3>Little Achievements</h3>
+      <p>Small steps that make me proud of my growth.</p>
+    </div>
+  </div>
+  <p style="text-align:center;color:var(--muted);margin-top:18px;font-size:13px">
+    Add your own photos and personal stories to these sections whenever you like.
+  </p>
+</section>
+
+<!-- DREAMS -->
+<section class="container" id="dreams">
+  <div class="section-heading reveal">
+    <div class="eyebrow">Looking forward</div>
+    <h2>Dreams & Goals</h2>
+  </div>
+
+  <div class="card reveal" style="max-width:800px;margin:auto;text-align:center">
+    <div style="font-size:38px">🌷</div>
+    <p style="font-size:19px;font-weight:600;margin:15px 0">
+      I want to achieve the things I have wished for, explore
+      new opportunities and live a peaceful life.
+    </p>
+    <p style="color:var(--muted)">
+      I may not know every step of my future, but I believe
+      that I can keep learning, growing and moving forward.
+    </p>
+    <h3 style="color:#C58C91;margin-top:18px">I can do it. ❤️</h3>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="container" id="contact">
+  <div class="section-heading reveal">
+    <div class="eyebrow">Let's stay connected</div>
+    <h2>Say Hello!</h2>
+    <p>Thank you for visiting my little corner of the internet.</p>
+  </div>
+
+  <div class="card reveal" style="text-align:center;max-width:650px;margin:auto">
+    <p>
+      I hope you enjoyed exploring my journal.
+      Feel free to connect with me and follow my journey.
+    </p>
+
+    <div class="social-links">
+      <a href="mailto:biruntharamesh40@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/biruntha-r2006"
+         target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/biruntharamesh40-netizen"
+         target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h2>Biruntha's Journal ✿</h2>
+  <p>Thoughts, stories & little discoveries.</p>
+  <p style="margin-top:12px">Made with love by Biruntha ❤️</p>
+  <p>© <span id="year"></span> Biruntha's Journal. All rights reserved.</p>
+</footer>
+
+<button id="backTop" aria-label="Back to top">↑</button>
+
+<!-- ARTICLE MODAL -->
+<div class="modal" id="articleModal">
+  <div class="modal-content">
+    <button class="close-modal" id="closeModal" aria-label="Close article">×</button>
+    <div class="article-meta" id="articleMeta"></div>
+    <h2 id="articleTitle"></h2>
+    <div class="article-progress">
+      <div id="articleProgress"></div>
+    </div>
+    <div id="articleBody"></div>
+  </div>
+</div>
+
+<script>
 /* THOUGHT OF THE DAY */
 const thoughts = [
   "Believe in yourself, even when the journey feels difficult.",
@@ -62,7 +1127,10 @@ document.querySelectorAll(".nav-links a").forEach(link => {
 });
 
 
-/* BLOG ARTICLES */
+/* BLOG ARTICLES
+   These are starter articles. Edit them with your own
+   real experiences and stories as you continue writing.
+*/
 const articles = [
   {
     title: "A Little Introduction to Me",
@@ -152,36 +1220,6 @@ function calculateReadingTime(paragraphs) {
 }
 
 
-/* SCROLL REVEAL ANIMATIONS */
-/* Declare the observer before displaying blog cards. */
-let revealObserver = null;
-
-function observeReveal(element) {
-  if (revealObserver) {
-    revealObserver.observe(element);
-  } else {
-    element.classList.add("visible");
-  }
-}
-
-if ("IntersectionObserver" in window) {
-  revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  document.querySelectorAll(".reveal").forEach(observeReveal);
-} else {
-  document.querySelectorAll(".reveal").forEach(element => {
-    element.classList.add("visible");
-  });
-}
-
-
 /* DISPLAY BLOG CARDS */
 const blogGrid = document.getElementById("blogGrid");
 
@@ -241,7 +1279,6 @@ function displayArticles(category = "all", search = "") {
     observeReveal(card);
   });
 }
-
 
 /* CATEGORY FILTERS */
 document.querySelectorAll(".filter-btn").forEach(button => {
@@ -358,6 +1395,38 @@ backTop.addEventListener("click", () => {
     behavior: "smooth"
   });
 });
+
+
+/* SCROLL REVEAL ANIMATIONS */
+let revealObserver;
+
+function observeReveal(element) {
+  if (revealObserver) {
+    revealObserver.observe(element);
+  } else {
+    element.classList.add("visible");
+  }
+}
+
+if ("IntersectionObserver" in window) {
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(observeReveal);
+} else {
+  document.querySelectorAll(".reveal").forEach(element => {
+    element.classList.add("visible");
+  });
+}
+
+/* Render stories after the reveal observer is ready. */
+displayArticles();
 
 
 /* FOOTER YEAR */
